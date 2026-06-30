@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin Savich — IT & UX</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400;1,9..144,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0d2233;
+  --teal:#0e7d7d;
+  --mint:#7ececa;
+  --cream:#e8dfc4;
+  --amber:#f0a500;
+  --burnt:#c95c1e;
+  --crimson:#c0281c;
+  --ink:#0d2233;
+  --bg:#f5f1e8;
+  --white:#fdfcf8;
+  --mid:#6b7a80;
+  --border:rgba(13,34,51,.1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;font-weight:400;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes floatA{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(-2deg)}}
+@keyframes floatB{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+.au{opacity:0;animation:fadeUp 1s cubic-bezier(.22,1,.36,1) forwards}
+.d1{animation-delay:.06s}.d2{animation-delay:.2s}.d3{animation-delay:.35s}.d4{animation-delay:.5s}.d5{animation-delay:.65s}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1)}
+.reveal.on{opacity:1;transform:none}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.2rem 3.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(245,241,232,.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:1.15rem;font-weight:300;letter-spacing:-.02em;color:var(--ink);
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-size:.72rem;font-weight:500;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--mid);transition:color .2s;
+}
+.nav-links a:hover{color:var(--teal)}
+.nav-status{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.7rem;font-weight:500;color:var(--teal);
+}
+.nav-status::before{
+  content:'';width:7px;height:7px;border-radius:50%;
+  background:var(--teal);flex-shrink:0;
+}
+
+/* mobile hamburger */
+.nav-toggle{
+  display:none;
+  width:32px;height:32px;
+  border:none;background:none;cursor:pointer;
+  position:relative;z-index:101;
+  padding:0;
+}
+.nav-toggle span{
+  position:absolute;left:4px;right:4px;height:1.5px;
+  background:var(--ink);transition:transform .3s,opacity .3s;
+}
+.nav-toggle span:nth-child(1){top:11px}
+.nav-toggle span:nth-child(2){top:18px}
+.nav-toggle span:nth-child(3){top:25px}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.nav-mobile-panel{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  z-index:99;background:var(--navy);
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:2.25rem;
+  opacity:0;visibility:hidden;
+  transition:opacity .35s ease;
+}
+.nav-mobile-panel.open{opacity:1;visibility:visible}
+.nav-mobile-panel a{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:2.2rem;font-weight:300;color:#fff;
+  letter-spacing:-.02em;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .4s ease,transform .4s ease;
+}
+.nav-mobile-panel.open a{opacity:1;transform:none}
+.nav-mobile-panel a:nth-child(1){transition-delay:.05s}
+.nav-mobile-panel a:nth-child(2){transition-delay:.1s}
+.nav-mobile-panel a:nth-child(3){transition-delay:.15s}
+.nav-mobile-panel a:nth-child(4){transition-delay:.2s}
+.nav-mobile-status{
+  font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--mint);display:flex;align-items:center;gap:.5rem;
+  opacity:0;transition:opacity .4s ease .25s;
+}
+.nav-mobile-panel.open .nav-mobile-status{opacity:1}
+.nav-mobile-status::before{
+  content:'';width:6px;height:6px;border-radius:50%;background:var(--mint);
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;padding-top:5rem;
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+  background:var(--navy);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+.hero-content{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:4rem 3.5rem;position:relative;z-index:2;text-align:center;
+}
+.hero-overline{
+  font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--mint);margin-bottom:2rem;
+  display:flex;align-items:center;justify-content:center;gap:.8rem;
+  position:relative;z-index:2;
+}
+.hero-overline::before{content:'';width:30px;height:1px;background:var(--mint)}
+.hero-name{
+  font-family:'Fraunces',serif;
+  font-size:clamp(5rem,13vw,15rem);
+  font-weight:300;line-height:.85;letter-spacing:-.04em;
+  position:relative;z-index:2;
+}
+.hero-name .l1{color:var(--white)}
+.hero-name .l2{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--mint),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-name .l3{
+  -webkit-text-stroke:1px rgba(255,255,255,.2);
+  color:transparent;
+}
+
+.hero-geo{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:min(85vw,820px);height:min(85vw,820px);
+  z-index:1;pointer-events:none;
+}
+.geo-ring-group{
+  animation:spin 70s linear infinite;
+  transform-origin:300px 300px;
+}
+
+.hero-bar{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid rgba(255,255,255,.08);
+  position:relative;z-index:2;
+}
+.hb-cell{
+  padding:1.75rem 3.5rem;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+.hb-cell:last-child{border-right:none}
+.hb-label{font-size:.6rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.35rem}
+.hb-val{font-size:.88rem;font-weight:400;color:rgba(255,255,255,.65);line-height:1.5}
+.hb-val strong{color:#fff;font-weight:500}
+
+/* ── MARQUEE ── */
+.marquee-wrap{background:var(--cream);padding:.85rem 0;overflow:hidden}
+.marquee-track{display:inline-flex;white-space:nowrap;animation:marquee 86s linear infinite}
+.mi{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:1rem;font-weight:300;
+  color:var(--ink);opacity:.6;padding:0 1.5rem;letter-spacing:-.01em;
+}
+.mi-sep{font-style:normal;color:var(--amber);padding:0 .2rem;opacity:1;font-size:.65rem;vertical-align:middle}
+
+/* ── SHARED ── */
+.eyebrow{
+  font-size:.65rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;
+  display:flex;align-items:center;gap:.65rem;margin-bottom:1.5rem;
+}
+.eyebrow::before{content:'';width:22px;height:1px;background:currentColor}
+.big-title{
+  font-family:'Fraunces',serif;
+  font-size:clamp(2.4rem,4.5vw,4.8rem);
+  font-weight:300;font-style:italic;
+  letter-spacing:-.03em;line-height:.95;
+}
+
+/* ── WORK ── */
+.work-section{padding:8rem 3.5rem;background:var(--bg)}
+.work-inner{max-width:1200px;margin:0 auto}
+.work-top{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:4.5rem;
+}
+.work-count{
+  font-size:.7rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--mid);
+}
+
+.proj-section-label{
+  padding:2.5rem 0 .75rem;
+  font-size:.6rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--mid);display:flex;align-items:center;gap:.8rem;
+}
+.proj-section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.proj-list{display:flex;flex-direction:column}
+.proj{
+  display:grid;grid-template-columns:3.5rem 1fr auto;
+  align-items:center;gap:2rem;
+  padding:2rem 0;
+  border-top:1px solid var(--border);
+  position:relative;cursor:default;
+  transition:padding-left .3s;
+}
+.proj:last-child{border-bottom:1px solid var(--border)}
+.proj::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:0;
+  background:var(--cream);
+  transition:width .4s cubic-bezier(.22,1,.36,1);z-index:0;
+}
+.proj:hover::before{width:100%}
+.proj:hover .proj-num{color:var(--amber)}
+.proj:hover .proj-title{color:var(--teal)}
+.proj>*{position:relative;z-index:1}
+.proj-num{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:1.3rem;font-weight:300;color:rgba(13,34,51,.2);
+  transition:color .3s;letter-spacing:-.02em;
+}
+.proj-body{display:flex;flex-direction:column;gap:.5rem}
+.proj-title{
+  font-size:clamp(1.1rem,2vw,1.7rem);font-weight:600;
+  letter-spacing:-.02em;color:var(--ink);
+  transition:color .3s;line-height:1.1;
+}
+.proj-desc{
+  font-size:.76rem;font-weight:400;line-height:1.7;
+  color:var(--mid);max-width:580px;margin-top:.2rem;
+}
+.proj-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.proj-tag{
+  font-size:.58rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;
+  padding:.28rem .7rem;border:1px solid var(--border);
+  color:var(--mid);background:transparent;
+  transition:border-color .25s;
+}
+.proj-tag.t{border-color:var(--teal);color:var(--teal)}
+.proj-tag.a{border-color:var(--amber);color:var(--amber)}
+.proj-tag.b{border-color:var(--burnt);color:var(--burnt)}
+.proj-tag.c{border-color:var(--crimson);color:var(--crimson)}
+.proj-right{
+  text-align:right;display:flex;flex-direction:column;
+  align-items:flex-end;gap:.4rem;
+}
+.proj-year{font-size:.65rem;font-weight:400;color:var(--mid);letter-spacing:.06em}
+.proj-url{
+  font-size:.6rem;font-weight:500;letter-spacing:.06em;
+  color:var(--teal);opacity:.7;
+}
+.proj-arrow{
+  font-size:1.2rem;color:rgba(13,34,51,.2);
+  transition:transform .25s,color .25s;
+}
+.proj:hover .proj-arrow{transform:translate(3px,-3px);color:var(--teal)}
+
+/* ── ABOUT ── */
+.about-section{background:var(--navy);padding:8rem 3.5rem}
+.about-inner{max-width:1200px;margin:0 auto}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:start}
+.about-text{display:flex;flex-direction:column;gap:1.75rem}
+.about-eyebrow{color:var(--mint)}
+.about-h{color:#fff}
+.about-p{
+  font-size:.92rem;font-weight:300;line-height:1.95;
+  color:rgba(255,255,255,.45);
+}
+.about-p strong{color:rgba(255,255,255,.8);font-weight:500}
+.about-details{margin-top:1rem;display:flex;flex-direction:column}
+.detail-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.detail-row:first-child{border-top:1px solid rgba(255,255,255,.07)}
+.dk{font-size:.62rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.dv{font-size:.85rem;font-weight:400;color:rgba(255,255,255,.65)}
+.dv.hi{color:var(--mint)}
+
+.award-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.acard{
+  padding:1.5rem;border:1px solid rgba(255,255,255,.07);
+  display:flex;flex-direction:column;gap:.5rem;
+  transition:border-color .25s,background .25s;
+}
+.acard:hover{border-color:var(--amber);background:rgba(240,165,0,.04)}
+.acard-icon{color:var(--amber);margin-bottom:.25rem}
+.acard-title{font-size:.82rem;font-weight:500;color:rgba(255,255,255,.7);line-height:1.4}
+.acard-org{font-size:.65rem;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.25)}
+
+/* ── SKILLS ── */
+.skills-section{background:var(--bg);padding:8rem 3.5rem}
+.skills-inner{max-width:1200px;margin:0 auto}
+.skills-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;background:var(--border);
+  margin-top:4rem;
+}
+.sk-tile{
+  background:var(--white);padding:2.25rem 2rem;
+  display:flex;flex-direction:column;gap:1rem;
+  transition:background .3s;
+}
+.sk-tile:hover{background:var(--cream)}
+.sk-icon{
+  width:42px;height:42px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--mid);transition:border-color .25s,color .25s;
+}
+.sk-tile:hover .sk-icon{border-color:var(--teal);color:var(--teal)}
+.sk-name{font-size:.9rem;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.sk-desc{font-size:.74rem;line-height:1.75;color:var(--mid)}
+.sk-bar{height:2px;background:var(--border);overflow:hidden;margin-top:auto}
+.sk-fill{height:100%;width:0;transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.sk-fill.teal{background:var(--teal)}
+.sk-fill.amber{background:var(--amber)}
+.sk-fill.burnt{background:var(--burnt)}
+.sk-fill.mint{background:var(--mint)}
+.sk-fill.navy{background:var(--navy)}
+.sk-level{
+  font-size:.58rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  width:fit-content;padding:.28rem .7rem;margin-top:-.5rem;
+}
+.sk-level.adv{color:var(--teal);background:rgba(14,125,125,.08);border:1px solid rgba(14,125,125,.2)}
+.sk-level.int{color:var(--amber);background:rgba(240,165,0,.08);border:1px solid rgba(240,165,0,.2)}
+
+/* ── CONTACT ── */
+.contact-section{
+  background:var(--teal);padding:8rem 3.5rem;
+  position:relative;overflow:hidden;
+}
+.contact-section::before{
+  content:'';position:absolute;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(13,34,51,.2),transparent 65%);
+  top:-200px;right:-100px;pointer-events:none;
+}
+.contact-section::after{
+  content:'';position:absolute;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,0,0,.15),transparent 65%);
+  bottom:-100px;left:5%;pointer-events:none;
+}
+.contact-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:end}
+.c-eyebrow{color:var(--cream)}
+.c-title{
+  font-family:'Fraunces',serif;
+  font-size:clamp(3.5rem,8vw,9rem);
+  font-weight:300;font-style:italic;
+  line-height:.88;letter-spacing:-.04em;color:#fff;
+}
+.c-email{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:clamp(1.1rem,2.5vw,2rem);
+  font-weight:300;color:#fff;letter-spacing:-.02em;
+  border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px;
+  display:inline-block;transition:border-color .25s,color .25s;
+}
+.c-email:hover{color:var(--cream);border-color:var(--cream)}
+.c-phone{
+  font-size:.88rem;font-weight:400;color:rgba(255,255,255,.5);
+  margin-top:.75rem;display:block;
+}
+.c-right{display:flex;flex-direction:column;justify-content:flex-end;gap:2rem}
+.c-desc{
+  font-size:.9rem;font-weight:300;line-height:1.9;
+  color:rgba(255,255,255,.6);
+}
+.c-desc strong{color:#fff;font-weight:500}
+.c-links{display:flex;flex-direction:column;gap:.75rem}
+.c-link{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);
+  padding:.7rem 1.4rem;border:1px solid rgba(255,255,255,.2);
+  width:fit-content;
+  transition:color .25s,border-color .25s,background .25s;
+}
+.c-link:hover{color:#fff;border-color:#fff;background:rgba(255,255,255,.06)}
+.c-link svg{transition:transform .2s}
+.c-link:hover svg{transform:translate(2px,-2px)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--navy);padding:2rem 3.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.f-name{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:.95rem;font-weight:300;color:rgba(255,255,255,.25);
+}
+.f-copy{font-size:.62rem;font-weight:400;letter-spacing:.06em;color:rgba(255,255,255,.2)}
+.f-loc{
+  font-size:.65rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.2);
+}
+
+@media(max-width:1024px){
+  nav{padding:1.2rem 1.5rem}
+  .nav-links{display:none}
+  .nav-toggle{display:block}
+  .hero-content{padding:3rem 1.5rem 2rem}
+  .hero-name{font-size:clamp(3.5rem,17vw,7rem)}
+  .hero-geo{display:none}
+  .hero-bar{grid-template-columns:1fr}
+  .hb-cell{border-right:none;border-bottom:1px solid rgba(255,255,255,.07);padding:1.25rem 1.5rem}
+  .work-section,.about-section,.skills-section,.contact-section{padding:5rem 1.5rem}
+  .work-top{flex-direction:column;align-items:flex-start;gap:.75rem}
+  .proj{grid-template-columns:3rem 1fr;gap:1.25rem}
+  .proj-right{display:none}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr;gap:3rem}
+  footer{flex-direction:column;gap:.4rem;text-align:center;padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Kevin Savich</span>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="nav-status">Available now</span>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile-panel" id="navMobilePanel">
+  <a href="#work">Work</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+  <span class="nav-mobile-status">Available now</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <svg class="hero-geo" viewBox="0 0 600 600" fill="none">
+      <!-- single quiet rotating credential ring -->
+      <g class="geo-ring-group">
+        <circle cx="300" cy="300" r="260" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+        <path id="ring-path" d="M300,40 a260,260 0 1,1 -0.1,0" fill="none"/>
+        <text font-size="10.5" fill="rgba(255,255,255,.28)" font-family="DM Sans" font-weight="500" letter-spacing="3.5">
+          <textPath href="#ring-path">
+            <tspan class="hero-ring-inner">IT PROFESSIONAL · UX DESIGNER · FRONT END · MICHIGAN ·&nbsp;</tspan>
+          </textPath>
+        </text>
+      </g>
+
+      <!-- four faint corner accent marks -->
+      <circle cx="300" cy="40" r="3" fill="var(--mint)" opacity=".5"/>
+      <circle cx="560" cy="300" r="3" fill="var(--amber)" opacity=".4"/>
+      <circle cx="300" cy="560" r="3" fill="var(--teal)" opacity=".4"/>
+      <circle cx="40" cy="300" r="3" fill="var(--burnt)" opacity=".4"/>
+    </svg>
+
+    <p class="hero-overline au d1">IT Specialist &amp; UX Designer</p>
+    <h1 class="hero-name">
+      <span class="l1 au d2">Kevin</span><br>
+      <span class="l2 au d3">Savich</span><br>
+      <span class="l3 au d4">Portfolio</span>
+    </h1>
+  </div>
+
+  <div class="hero-bar au d5">
+    <div class="hb-cell">
+      <div class="hb-label">Currently</div>
+      <div class="hb-val"><strong>IT Specialist</strong> at Pangea Made</div>
+    </div>
+    <div class="hb-cell">
+      <div class="hb-label">Location</div>
+      <div class="hb-val">Royal Oak, <strong>Michigan</strong></div>
+    </div>
+    <div class="hb-cell">
+      <div class="hb-label">Background</div>
+      <div class="hb-val">MSU UX/UI Design grad · IT since 2020</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="mi">Microsoft 365</span><span class="mi-sep">✦</span>
+    <span class="mi">SharePoint Administration</span><span class="mi-sep">✦</span>
+    <span class="mi">UX / UI Design</span><span class="mi-sep">✦</span>
+    <span class="mi">Help Desk Tier 1–3</span><span class="mi-sep">✦</span>
+    <span class="mi">Front-End Development</span><span class="mi-sep">✦</span>
+    <span class="mi">Windows 10/11</span><span class="mi-sep">✦</span>
+    <span class="mi">Hardware Lifecycle</span><span class="mi-sep">✦</span>
+    <span class="mi">iPhone & MDM</span><span class="mi-sep">✦</span>
+    <span class="mi">IT Documentation</span><span class="mi-sep">✦</span>
+    <span class="mi">Exchange On-Prem &amp; Cloud</span><span class="mi-sep">✦</span>
+    <span class="mi">Microsoft 365</span><span class="mi-sep">✦</span>
+    <span class="mi">SharePoint Administration</span><span class="mi-sep">✦</span>
+    <span class="mi">UX / UI Design</span><span class="mi-sep">✦</span>
+    <span class="mi">Help Desk Tier 1–3</span><span class="mi-sep">✦</span>
+    <span class="mi">Front-End Development</span><span class="mi-sep">✦</span>
+    <span class="mi">Windows 10/11</span><span class="mi-sep">✦</span>
+    <span class="mi">Hardware Lifecycle</span><span class="mi-sep">✦</span>
+    <span class="mi">iPhone & MDM</span><span class="mi-sep">✦</span>
+    <span class="mi">IT Documentation</span><span class="mi-sep">✦</span>
+    <span class="mi">Exchange On-Prem &amp; Cloud</span><span class="mi-sep">✦</span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section class="work-section" id="work">
+  <div class="work-inner">
+    <div class="work-top reveal">
+      <div>
+        <div class="eyebrow" style="color:var(--teal)">Selected work</div>
+        <h2 class="big-title">What I've built.</h2>
+      </div>
+      <span class="work-count">04 projects</span>
+    </div>
+    <div class="proj-list">
+
+      <a href="https://teetimemaps.com" target="_blank" rel="noopener" class="proj reveal" style="transition-delay:.05s">
+        <span class="proj-num">01</span>
+        <div class="proj-body">
+          <span class="proj-title">Tee Time Maps</span>
+          <p class="proj-desc">Designed and built the complete front-end experience for a golf course discovery platform. Owned the full UI from concept to code — crafting the visual language, component structure, and user flows to deliver a clean, intuitive interface that makes finding and exploring courses effortless.</p>
+          <div class="proj-meta" style="margin-top:.4rem">
+            <span class="proj-tag t">Front-End Dev</span>
+            <span class="proj-tag t">UI Design</span>
+            <span class="proj-tag">UX</span>
+          </div>
+        </div>
+        <div class="proj-right">
+          <span class="proj-arrow">↗</span>
+          <span class="proj-url">teetimemaps.com</span>
+        </div>
+      </a>
+
+      <a href="https://pangeamade.com" target="_blank" rel="noopener" class="proj reveal" style="transition-delay:.1s">
+        <span class="proj-num">02</span>
+        <div class="proj-body">
+          <span class="proj-title">Pangea Made</span>
+          <p class="proj-desc">Led front-end design, ongoing site updates, and analytics implementation for a global materials manufacturer. Maintained a polished, professional web presence while tracking user behavior and site performance to inform continuous improvements.</p>
+          <div class="proj-meta" style="margin-top:.4rem">
+            <span class="proj-tag a">UI Design</span>
+            <span class="proj-tag">Analytics</span>
+            <span class="proj-tag">Front-End</span>
+          </div>
+        </div>
+        <div class="proj-right">
+          <span class="proj-arrow">↗</span>
+          <span class="proj-url">pangeamade.com</span>
+        </div>
+      </a>
+
+      <a href="https://rezzyrate.com" target="_blank" rel="noopener" class="proj reveal" style="transition-delay:.15s">
+        <span class="proj-num">03</span>
+        <div class="proj-body">
+          <span class="proj-title">Rezzy Rate</span>
+          <p class="proj-desc">Took full ownership of Rezzy Rate from the ground up — handling UX strategy, visual design, and front-end development end to end. Translated a complex concept into a seamless, user-friendly product with a cohesive design system built for clarity and scale.</p>
+          <div class="proj-meta" style="margin-top:.4rem">
+            <span class="proj-tag t">Full Build</span>
+            <span class="proj-tag t">UX Strategy</span>
+            <span class="proj-tag t">Front-End Dev</span>
+            <span class="proj-tag">Design System</span>
+          </div>
+        </div>
+        <div class="proj-right">
+          <span class="proj-arrow">↗</span>
+          <span class="proj-url">rezzyrate.com</span>
+        </div>
+      </a>
+
+      <a href="https://kymonabeauty.com" target="_blank" rel="noopener" class="proj reveal" style="transition-delay:.2s">
+        <span class="proj-num">04</span>
+        <div class="proj-body">
+          <span class="proj-title">Kymona Beauty</span>
+          <p class="proj-desc">Designed and developed the complete brand experience for a luxury self-tanner line. From visual identity to storefront, every touchpoint was crafted to feel elevated, editorial, and intentional — built to resonate with a modern beauty consumer.</p>
+          <div class="proj-meta" style="margin-top:.4rem">
+            <span class="proj-tag c">Brand Design</span>
+            <span class="proj-tag c">Full Build</span>
+            <span class="proj-tag">E-Commerce</span>
+            <span class="proj-tag">UI Design</span>
+          </div>
+        </div>
+        <div class="proj-right">
+          <span class="proj-arrow">↗</span>
+          <span class="proj-url">kymonabeauty.com</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="eyebrow about-eyebrow">About</div>
+        <h2 class="big-title about-h">IT specialist.<br><em style="color:var(--mint)">UX brain.</em></h2>
+        <p class="about-p">I've been in IT at <strong>Pangea Made in Rochester Hills</strong> since 2020 — running help desk operations, the full M365 stack, SharePoint, hardware lifecycle, and mobile devices. The team calls me when something's broken. I fix it, document it, and make sure it doesn't break again.</p>
+        <p class="about-p">I studied <strong>UX/UI Design at Michigan State</strong>, which means I think about how things should work for people — not just whether they technically function. That combination is unusual in IT, and it's what I bring to every project.</p>
+        <div class="about-details">
+          <div class="detail-row">
+            <span class="dk">Role</span>
+            <span class="dv hi">IT Specialist</span>
+          </div>
+          <div class="detail-row">
+            <span class="dk">Company</span>
+            <span class="dv">Pangea Made, Rochester Hills MI</span>
+          </div>
+          <div class="detail-row">
+            <span class="dk">Since</span>
+            <span class="dv">September 2020 — Present</span>
+          </div>
+          <div class="detail-row">
+            <span class="dk">Education</span>
+            <span class="dv">Michigan State University — UX/UI Design, 2019</span>
+          </div>
+          <div class="detail-row">
+            <span class="dk">Location</span>
+            <span class="dv">Royal Oak, Michigan</span>
+          </div>
+          <div class="detail-row">
+            <span class="dk">Languages</span>
+            <span class="dv">English · Minor Spanish</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.15s">
+        <div class="eyebrow" style="color:var(--mint)">Recognition</div>
+        <h3 style="font-family:'Fraunces',serif;font-style:italic;font-size:1.4rem;font-weight:300;color:#fff;margin-bottom:1.75rem;letter-spacing:-.02em">Awards at Pangea</h3>
+        <div class="award-cards">
+          <div class="acard">
+            <div class="acard-icon">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+            </div>
+            <div class="acard-title">Winning Strategy Award</div>
+            <div class="acard-org">Pangea Made</div>
+          </div>
+          <div class="acard">
+            <div class="acard-icon">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <div class="acard-title">Culture Award</div>
+            <div class="acard-org">Pangea Made</div>
+          </div>
+        </div>
+
+        <div style="margin-top:2.5rem">
+          <div class="eyebrow" style="color:var(--mint);margin-bottom:1.25rem">Responsibilities</div>
+          <div style="display:flex;flex-direction:column;gap:.6rem">
+            <div style="font-size:.8rem;font-weight:400;color:rgba(255,255,255,.45);padding:.75rem 1rem;border-left:2px solid var(--teal);background:rgba(14,125,125,.06);line-height:1.6">
+              Tier 1–3 help desk · escalation point for complex issues · root-cause analysis
+            </div>
+            <div style="font-size:.8rem;font-weight:400;color:rgba(255,255,255,.45);padding:.75rem 1rem;border-left:2px solid var(--amber);background:rgba(240,165,0,.06);line-height:1.6">
+              M365 Admin · Exchange on-prem &amp; cloud · Outlook · security policies · access controls
+            </div>
+            <div style="font-size:.8rem;font-weight:400;color:rgba(255,255,255,.45);padding:.75rem 1rem;border-left:2px solid var(--mint);background:rgba(126,206,202,.06);line-height:1.6">
+              SharePoint: site structure · permissions · document libraries · workflow optimisation
+            </div>
+            <div style="font-size:.8rem;font-weight:400;color:rgba(255,255,255,.45);padding:.75rem 1rem;border-left:2px solid var(--burnt);background:rgba(201,92,30,.06);line-height:1.6">
+              Hardware lifecycle · imaging · MDM · iPhone admin · vendor coordination
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="skills-inner">
+    <div class="reveal" style="margin-bottom:0">
+      <div class="eyebrow" style="color:var(--teal)">Tools &amp; stack</div>
+      <h2 class="big-title">What I use.</h2>
+    </div>
+    <div class="skills-grid reveal" style="transition-delay:.1s">
+
+      <div class="sk-tile">
+        <div class="sk-icon">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+        </div>
+        <span class="sk-name">Microsoft 365</span>
+        <p class="sk-desc">Full admin stack — Exchange Online, Outlook on-prem, Entra ID, Teams, Intune. Security policies, licensing, and access control.</p>
+        <span class="sk-level adv">Advanced</span>
+        <div class="sk-bar"><div class="sk-fill teal" data-w="92"></div></div>
+      </div>
+
+      <div class="sk-tile">
+        <div class="sk-icon">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+        </div>
+        <span class="sk-name">SharePoint Admin</span>
+        <p class="sk-desc">Site structure, permissions management, document libraries, workflow optimisation and ongoing administration.</p>
+        <span class="sk-level adv">Advanced</span>
+        <div class="sk-bar"><div class="sk-fill teal" data-w="88"></div></div>
+      </div>
+
+      <div class="sk-tile">
+        <div class="sk-icon">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </div>
+        <span class="sk-name">Help Desk Ops</span>
+        <p class="sk-desc">Tier 1–3 support, ticketing systems, SLA management, incident resolution, escalation handling and root-cause analysis.</p>
+        <span class="sk-level adv">Advanced</span>
+        <div class="sk-bar"><div class="sk-fill mint" data-w="95"></div></div>
+      </div>
+
+      <div class="sk-tile">
+        <div class="sk-icon">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <span class="sk-name">Windows 10 / 11</span>
+        <p class="sk-desc">Administration, troubleshooting, imaging, deployment. Hardware lifecycle across laptops, desktops, peripherals and network devices.</p>
+        <span class="sk-level adv">Advanced</span>
+        <div class="sk-bar"><div class="sk-fill amber" data-w="90"></div></div>
+      </div>
+
+      <div class="sk-tile">
+        <div class="sk-icon">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        </div>
+        <span class="sk-name">iPhone / MDM</span>
+        <p class="sk-desc">Mobile device administration — setup, troubleshooting, security enforcement and user training across iPhone fleet.</p>
+        <span class="sk-level adv">Advanced</span>
+        <div class="sk-bar"><div class="sk-fill burnt" data-w="85"></div></div>
+      </div>
+
+      <div class="sk-tile">
+        <div class="sk-icon">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M7 21a4 4 0 01-4-4V5m0 0a2 2 0 012-2h14a2 2 0 012 2v12a4 4 0 01-4 4H5m0 0H3m2 0h2"/></svg>
+        </div>
+        <span class="sk-name">UX / UI Design</span>
+        <p class="sk-desc">MSU-trained in user research, wireframing, interaction design and usability testing. Figma as primary tool.</p>
+        <span class="sk-level adv">Advanced</span>
+        <div class="sk-bar"><div class="sk-fill teal" data-w="88"></div></div>
+      </div>
+
+      <div class="sk-tile">
+        <div class="sk-icon">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        </div>
+        <span class="sk-name">Front-End Dev</span>
+        <p class="sk-desc">HTML, CSS, JavaScript. Responsive, accessible, hand-coded interfaces — UX degree means they look as good as they work.</p>
+        <span class="sk-level adv">Advanced</span>
+        <div class="sk-bar"><div class="sk-fill amber" data-w="85"></div></div>
+      </div>
+
+      <div class="sk-tile">
+        <div class="sk-icon">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <span class="sk-name">IT Documentation</span>
+        <p class="sk-desc">Process documentation, standards development, knowledge bases and runbooks. IA-first approach to information design.</p>
+        <span class="sk-level adv">Advanced</span>
+        <div class="sk-bar"><div class="sk-fill navy" data-w="90"></div></div>
+      </div>
+
+      <div class="sk-tile">
+        <div class="sk-icon">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <span class="sk-name">App Support</span>
+        <p class="sk-desc">Business-critical software troubleshooting, deployment management, update cycles and vendor coordination.</p>
+        <span class="sk-level int">Intermediate</span>
+        <div class="sk-bar"><div class="sk-fill burnt" data-w="80"></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner reveal">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow c-eyebrow">Contact</div>
+        <h2 class="c-title">Let's<br><em>talk.</em></h2>
+      </div>
+      <div class="c-right">
+        <p class="c-desc">Open to full-time roles, contracts, and interesting problems that need both <strong>design thinking and IT depth.</strong> Based in Royal Oak, Michigan — remote or on-site.</p>
+        <div>
+          <a href="mailto:Kevinmsavich@gmail.com" class="c-email">Kevinmsavich@gmail.com</a>
+          <span class="c-phone">(248) 804 4084</span>
+        </div>
+        <div class="c-links">
+          <a href="#" class="c-link">
+            LinkedIn
+            <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </a>
+          <a href="#" class="c-link">
+            Download CV
+            <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="f-name">Kevin Savich</span>
+  <span class="f-loc">Royal Oak, Michigan</span>
+  <span class="f-copy">© 2026</span>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('on');
+      e.target.querySelectorAll('.sk-fill').forEach(b=>{
+        setTimeout(()=>b.style.width=b.dataset.w+'%',120);
+      });
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const navToggle = document.getElementById('navToggle');
+const navMobilePanel = document.getElementById('navMobilePanel');
+navToggle.addEventListener('click', () => {
+  const isOpen = navMobilePanel.classList.toggle('open');
+  navToggle.classList.toggle('open', isOpen);
+  navToggle.setAttribute('aria-expanded', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+navMobilePanel.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navMobilePanel.classList.remove('open');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', false);
+    document.body.style.overflow = '';
+  });
+});
+</script>
+</body>
+</html>
